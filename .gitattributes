@@ -8,3 +8,5 @@
 *.woff binary
 *.woff2 binary
 *.npy binary
+# Frozen font licence texts (harness/state/freeze.json hashes their exact bytes, CRLF included): never convert.
+studio/public/fonts/*.txt -text
