@@ -45,6 +45,18 @@ What is **not** in the transfer:
 
 ## 4. Install the toolchain and models
 
+Prerequisites in WSL2 Ubuntu (the cloud container ran as root, so `setup.sh` calls `apt-get` without `sudo`):
+
+```bash
+sudo apt update && sudo apt install -y git curl
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install -y nodejs   # Node >= 22 is required
+curl -LsSf https://astral.sh/uv/install.sh | sh && source ~/.bashrc                                # uv builds the Python 3.12 venv
+sudo bash harness/setup.sh apt                                                                     # system packages (ffmpeg, tsp, tesseract-ara, ...)
+bash harness/setup.sh python node fonts models verify                                             # the rest as your own user
+```
+
+Or everything in one go, if your user may run apt:
+
 ```bash
 bash harness/setup.sh all        # system packages, Python venv, Node/Remotion studio, fonts, models; writes reports/perf/setup_last.txt
 python3 tools/dc.py state brief  # should show G0-G6a pass and P7 in progress
