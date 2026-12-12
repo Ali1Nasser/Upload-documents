@@ -2,7 +2,7 @@
 
 The repo (code, specs, decisions, reports, approved components) lives on GitHub. `data/` is git-ignored and was transferred separately, as an **encrypted** tar stream: 8,151 files (7.46 GB) in 72 parts on x0.at (71 × 100 MiB plus one of 31 MB, 7,476,019,232 bytes in all), uploaded 2026-10-17 05:56–06:52 UTC. Each part was re-downloaded and SHA-256 verified after upload; the parts are listed in `data_parts.tsv`.
 
-This repo is public, so the parts are AES-256 ciphertext. The passphrase was given to you in the Claude chat and is not stored in the repo; keep it somewhere safe. (temp.sh refused files over about 4 MiB on 2026-10-17, so x0.at was used. Its 100 MiB files stay online for about 82 days.)
+This repo is public, so the parts are AES-256 ciphertext. The passphrase is not stored in the repo. If you do not have it, the parts cannot be decrypted; rebuild `data/` from your own copies of the six source archives instead (see `docs/handoffs/PHASE-07.md` §4). (temp.sh refused files over about 4 MiB on 2026-10-17, so x0.at was used. Its 100 MiB files stay online for about 82 days.)
 
 ## 1. Machine
 
@@ -19,10 +19,18 @@ cd Upload-documents
 git checkout claude/da-camp-video-plan-qpf3tv
 ```
 
-## 3. Restore `data/` (the x0.at parts uploaded 2026-10-17 stay online until about 2027-01-07)
+**Into `G:\Learning\DA Camp\Illustrative video\Claude2` on Windows** (the folder must not exist yet, or must be empty). In PowerShell, with Git for Windows:
+
+```powershell
+git clone -b claude/da-camp-video-plan-qpf3tv https://github.com/Ali1Nasser/Upload-documents.git "G:\Learning\DA Camp\Illustrative video\Claude2"
+```
+
+The same folder is `/mnt/g/Learning/DA Camp/Illustrative video/Claude2` inside WSL2. The toolchain (bash, apt, `tsp`, ffmpeg, Remotion renders) runs in WSL2 Ubuntu, not in PowerShell. Renders and `node_modules` are several times faster on the WSL ext4 disk (`~/`) than on `/mnt/g`. For the heavy phases, clone a second working copy at `~/Upload-documents` and push and pull between the two. Never let two Claude sessions commit on this branch at the same time.
+
+## 3. Restore `data/` (the x0.at parts uploaded 2026-10-17 stay online until about 2027-01-07; x0.at answered 503 on 2026-12-12, so retry)
 
 ```bash
-DATA_PASS='<passphrase from the chat>' bash tools/transfer/restore_data.sh
+DATA_PASS='<passphrase>' bash tools/transfer/restore_data.sh
 # downloads every part and checks each SHA-256, checks the whole ciphertext, decrypts and checks the tar SHA-256, then extracts data/
 # (leave out DATA_PASS=... to be asked for it; start the line with a space so most shells keep it out of history)
 ```
@@ -47,8 +55,8 @@ python3 tools/dc.py state brief  # should show G0-G6a pass and P7 in progress
 Open Claude Code in the repo folder. Use the Claude Desktop app, or run `claude` (or `claude remote-control`) in a terminal there.
 
 - The session reads `CLAUDE.md` automatically.
-- Ask it to continue P7 from `docs/handoffs/` and `python3 tools/dc.py state brief`.
+- Ask it to continue P7 from `docs/handoffs/PHASE-07.md` (the 2026-12-12 handoff: status, what was lost with the cloud container, next actions in order) and `python3 tools/dc.py state brief`.
 - The P7 status is in `docs/p7/catalog_status/*.md` and the critic reviews in `reports/p7/review_*.md`.
-- Components already `approved-critic` (in `studio/test/baselines/<Name>/meta.json`) do not need rebuilding.
+- Components already `approved-critic` (in `studio/test/baselines/<Name>/meta.json`) do not need re-implementing. Their baseline PNGs were git-ignored, though, and are lost, so they must be re-rendered on the new machine and re-confirmed by a critic (PHASE-07 §4).
 
 Run only one session at a time on this branch, cloud or desktop, so commits do not collide.

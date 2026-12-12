@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "phase": "P5",
+  "phase": "P7",
   "gates": {
     "G0": {
       "status": "pass",
@@ -69,7 +69,9 @@
   },
   "blockers": [],
   "next_actions": [
-    "P5: candidate EDLs, Council ADR-001, EDL cut, radio edit, audio lock (G5) | P6 in parallel: look-dev style frames + motion tests, Council ADR-002..005, freeze (G6a)"
+    "P7 resume on the new machine: read docs/handoffs/PHASE-07.md; setup (docs/transfer/README.md), restore or rebuild data/, fix BROWSER path, check_p7.sh + snap _selftest",
+    "P7: verify CR-012/CR-011, re-baseline all 104 components (PNGs lost) with critic re-confirmation; finish dom-b five, LossLandscape det, missing perf; critic reviews of pending-critic",
+    "C6: chair synthesis from docs/decisions/C6.ballots -> ADR-012; implement accepted CRs, re-freeze, G6a re-check; then Arabic suite g6b + perf aggregate + _demo resolver -> dc gate check G6b -> P8"
   ],
-  "updated": "2026-10-30T04:46:41Z"
+  "updated": "2026-12-12T20:32:34Z"
 }
